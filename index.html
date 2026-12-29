@@ -9,217 +9,253 @@
 <meta name="theme-color" content="#F7F3EC" />
 <title>Quiet Luxury Planner 2027</title>
 <style>
-:root {
-  --ivory: #F7F3EC;
-  --champagne: #EFE7DA;
-  --champagne-dark: #DFD3C0;
-  --taupe: #877A6B;
-  --taupe-light: #B5A99A;
-  --espresso: #362F28;
-  --gold: #C5A368;
-  --gold-dark: #9E7E47;
-  --gold-soft: rgba(197, 163, 104, 0.18);
-  --white-card: rgba(255, 253, 249, 0.92);
-  --border: #E3D9C8;
-  --safe-top: env(safe-area-inset-top, 20px);
-  --safe-bottom: env(safe-area-inset-bottom, 20px);
-}
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-  background-color: var(--ivory);
-  background-image: 
-    radial-gradient(circle at 15% 15%, rgba(197, 163, 104, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(223, 211, 192, 0.35) 0%, transparent 50%),
-    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' stroke='%23C5A368' stroke-width='0.6' stroke-opacity='0.22'/%3E%3Ccircle cx='30' cy='30' r='2' fill='%23C5A368' fill-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
-  color: var(--espresso);
-  line-height: 1.45;
-  padding-top: calc(var(--safe-top) + 14px);
-  padding-bottom: calc(var(--safe-bottom) + 92px);
-  max-width: 520px;
-  margin: 0 auto;
-  min-height: 100vh;
-}
-
-.serif { font-family: "New York", "Playfair Display", Georgia, serif; font-weight: 500; letter-spacing: 0.03em; }
-
-.gold-text {
-  background: linear-gradient(135deg, #9E7E47 0%, #D4B475 50%, #8C6D38 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--gold-dark);
-}
-
-header {
-  padding: 0 20px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-bottom: 1px solid rgba(197, 163, 104, 0.35);
-  margin-bottom: 16px;
-}
-
-.subtitle {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--gold-dark);
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
-h1 { font-size: 26px; }
-
-.date-picker-wrap {
-  display: flex; align-items: center; gap: 6px;
-  background: var(--white-card); padding: 6px 12px;
-  border-radius: 20px; border: 1px solid rgba(197, 163, 104, 0.45);
-  box-shadow: 0 2px 10px rgba(158, 126, 71, 0.08);
-}
-
-.date-picker-wrap input[type="date"] {
-  border: none; background: transparent; font-family: inherit;
-  font-size: 12px; color: var(--espresso); font-weight: 600; outline: none;
-}
-
-.screen { display: none; padding: 0 18px; }
-.screen.active { display: block; }
-
-.card {
-  background: var(--white-card);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(197, 163, 104, 0.35);
-  border-radius: 20px;
-  padding: 16px;
-  margin-bottom: 14px;
-  box-shadow: 0 6px 24px rgba(54, 47, 40, 0.04);
-}
-
-.card-champagne {
-  background: linear-gradient(145deg, rgba(239, 231, 218, 0.95) 0%, rgba(249, 245, 238, 0.95) 100%);
-  border: 1px solid rgba(197, 163, 104, 0.55);
-}
-
-.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.card-title { font-size: 17px; }
-
-.badge {
-  font-size: 11px; padding: 3px 10px; border-radius: 12px;
-  background: var(--gold-soft); color: var(--gold-dark);
-  border: 1px solid rgba(197, 163, 104, 0.5); font-weight: 600;
-}
-
-.widget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-.widget-box {
-  background: rgba(255, 253, 249, 0.85);
-  border: 1px solid rgba(197, 163, 104, 0.3);
-  border-radius: 15px; padding: 11px;
-}
-.widget-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--taupe); margin-bottom: 3px; }
-.widget-val { font-family: Georgia, serif; font-size: 19px; font-weight: 600; }
-.widget-sub { font-size: 11px; color: var(--taupe); margin-top: 2px; }
-
-input[type="text"], input[type="number"], input[type="time"], textarea, select {
-  width: 100%; padding: 10px 12px; border-radius: 12px;
-  border: 1px solid var(--border); background: #FFFDF9;
-  color: var(--espresso); font-family: inherit; font-size: 14px; outline: none;
-}
-input:focus, textarea:focus, select:focus { border-color: var(--gold); }
-
-.row { display: flex; gap: 8px; align-items: center; }
-
-.btn {
-  background: var(--espresso); color: var(--ivory); border: none;
-  border-radius: 12px; padding: 10px 15px; font-size: 13px;
-  font-weight: 500; cursor: pointer; white-space: nowrap;
-}
-.btn-gold { background: linear-gradient(135deg, #C5A368 0%, #A68449 100%); color: #fff; font-weight: 600; }
-.btn-outline { background: rgba(255,253,249,0.7); border: 1px solid var(--gold); color: var(--gold-dark); font-weight: 600; }
-.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
-
-.check-item {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px;
-}
-.check-item:last-child { border-bottom: none; padding-bottom: 0; }
-.check-left { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; }
-
-.checkbox {
-  width: 22px; height: 22px; border-radius: 50%;
-  border: 1.5px solid var(--gold); display: flex; align-items: center;
-  justify-content: center; flex-shrink: 0; background: #FFFDF9;
-}
-.checkbox.checked { background: linear-gradient(135deg, #C5A368 0%, #9E7E47 100%); border-color: var(--gold-dark); }
-.checkbox.checked::after { content: "\2713"; color: #fff; font-size: 12px; font-weight: bold; }
-
-.item-text.done { text-decoration: line-through; color: var(--taupe-light); }
-.product-sub { font-size: 12px; color: var(--taupe); display: block; }
-.icon-btn { background: none; border: none; color: var(--gold-dark); font-size: 15px; padding: 4px 6px; cursor: pointer; }
-
-.water-glasses { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 8px; }
-.glass {
-  aspect-ratio: 1 / 1.3; border-radius: 8px 8px 12px 12px;
-  border: 1.5px solid var(--gold); background: #FFFDF9;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; font-size: 10px; color: var(--taupe); cursor: pointer;
-}
-.glass.filled { background: linear-gradient(180deg, #DFC79A 0%, #B38F52 100%); color: #fff; font-weight: 600; }
-
-.sub-tabs { display: flex; background: var(--champagne); padding: 4px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--border); }
-.sub-tab { flex: 1; text-align: center; padding: 7px; font-size: 12px; border-radius: 10px; color: var(--taupe); cursor: pointer; font-weight: 500; }
-.sub-tab.active { background: #FFFDF9; color: var(--gold-dark); font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-
-.savings-table-wrap { overflow-x: auto; overflow-y: auto; max-height: 410px; border: 1px solid rgba(197, 163, 104, 0.45); border-radius: 14px; background: #FFFDF9; }
-.savings-table { border-collapse: collapse; width: 100%; font-size: 11px; text-align: center; }
-.savings-table th, .savings-table td { border: 1px solid var(--border); min-width: 36px; height: 28px; padding: 2px; }
-.savings-table th { background: var(--champagne); color: var(--gold-dark); position: sticky; top: 0; z-index: 2; font-weight: 600; }
-.savings-table td.amount-col { background: var(--ivory); font-weight: 600; color: var(--espresso); position: sticky; left: 0; z-index: 1; min-width: 50px; }
-.savings-cell { cursor: pointer; }
-.savings-cell.saved { background: linear-gradient(135deg, #C5A368 0%, #A68449 100%); color: #fff; }
-.savings-cell.saved::after { content: "\2713"; font-size: 11px; }
-
-nav.bottom-nav {
-  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 100%; max-width: 520px; background: rgba(255, 253, 249, 0.96);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(197, 163, 104, 0.4);
-  display: flex; justify-content: space-around;
-  padding: 8px 6px calc(var(--safe-bottom) + 6px); z-index: 50;
-}
-.nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--taupe); font-size: 10px; cursor: pointer; padding: 2px 6px; }
-.nav-btn.active { color: var(--gold-dark); font-weight: 600; }
-.nav-icon { font-size: 18px; line-height: 1; }
-.muted { font-size: 12px; color: var(--taupe); }
-.history-entry { font-size: 12px; padding: 7px 10px; background: var(--ivory); border-radius: 10px; margin-top: 6px; display: flex; justify-content: space-between; border: 1px solid var(--border); }
+:root{--ivory:#F7F3EC;--champagne:#EFE7DA;--champagne-dark:#DFD3C0;--taupe:#877A6B;--taupe-light:#B5A99A;--espresso:#362F28;--gold:#C5A368;--gold-dark:#9E7E47;--gold-soft:rgba(197,163,104,.18);--white-card:rgba(255,253,249,.92);--border:#E3D9C8;--safe-top:env(safe-area-inset-top,20px);--safe-bottom:env(safe-area-inset-bottom,20px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background-color:var(--ivory);background-image:radial-gradient(circle at 15% 15%,rgba(197,163,104,.16) 0%,transparent 45%),radial-gradient(circle at 85% 80%,rgba(223,211,192,.38) 0%,transparent 50%),url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://w3.org d='M28 0L56 28L28 56L0 28z' fill='none' stroke='%23C5A368' stroke-width='0.7' stroke-opacity='0.24'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%23C5A368' fill-opacity='0.22'/%3E%3C/svg%3E");color:var(--espresso);line-height:1.45;padding-top:calc(var(--safe-top) + 14px);padding-bottom:calc(var(--safe-bottom) + 92px);max-width:520px;margin:0 auto;min-height:100vh}
+.serif{font-family:"New York",Georgia,serif;font-weight:500;letter-spacing:.03em}
+.gold-text{background:linear-gradient(135deg,#9E7E47 0%,#D4B475 50%,#8C6D38 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-dark)}
+header{padding:0 20px 14px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(197,163,104,.35);margin-bottom:16px}
+.subtitle{font-size:10px;text-transform:uppercase;letter-spacing:.22em;color:var(--gold-dark);font-weight:600;margin-bottom:2px}
+h1{font-size:26px}
+.date-picker-wrap{display:flex;align-items:center;background:var(--white-card);padding:6px 12px;border-radius:20px;border:1px solid rgba(197,163,104,.45)}
+.date-picker-wrap input{border:none;background:transparent;font-family:inherit;font-size:12px;color:var(--espresso);font-weight:600;outline:none}
+.screen{display:none;padding:0 18px}.screen.active{display:block}
+.card{background:var(--white-card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(197,163,104,.35);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 24px rgba(54,47,40,.04)}
+.card-champagne{background:linear-gradient(145deg,rgba(239,231,218,.95) 0%,rgba(249,245,238,.95) 100%);border:1px solid rgba(197,163,104,.55)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.card-title{font-size:17px}
+.badge{font-size:11px;padding:3px 10px;border-radius:12px;background:var(--gold-soft);color:var(--gold-dark);border:1px solid rgba(197,163,104,.5);font-weight:600}
+.widget-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.widget-box{background:rgba(255,253,249,.85);border:1px solid rgba(197,163,104,.3);border-radius:15px;padding:11px}
+.widget-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--taupe);margin-bottom:3px}
+.widget-val{font-family:Georgia,serif;font-size:19px;font-weight:600}
+.widget-sub{font-size:11px;color:var(--taupe);margin-top:2px}
+input[type="text"],input[type="number"],input[type="time"],textarea,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#FFFDF9;color:var(--espresso);font-family:inherit;font-size:14px;outline:none}
+.row{display:flex;gap:8px;align-items:center}
+.btn{background:var(--espresso);color:var(--ivory);border:none;border-radius:12px;padding:10px 15px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,#C5A368 0%,#A68449 100%);color:#fff;font-weight:600}
+.btn-outline{background:rgba(255,253,249,.7);border:1px solid var(--gold);color:var(--gold-dark);font-weight:600}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:10px}
+.check-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:10px}
+.check-item:last-child{border-bottom:none;padding-bottom:0}
+.check-left{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+.checkbox{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#FFFDF9}
+.checkbox.checked{background:linear-gradient(135deg,#C5A368 0%,#9E7E47 100%);border-color:var(--gold-dark)}
+.checkbox.checked::after{content:"\2713";color:#fff;font-size:12px;font-weight:bold}
+.item-text.done{text-decoration:line-through;color:var(--taupe-light)}
+.product-sub{font-size:12px;color:var(--taupe);display:block}
+.icon-btn{background:none;border:none;color:var(--gold-dark);font-size:15px;padding:4px 6px;cursor:pointer}
+.water-glasses{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:8px}
+.glass{aspect-ratio:1/1.3;border-radius:8px 8px 12px 12px;border:1.5px solid var(--gold);background:#FFFDF9;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--taupe);cursor:pointer}
+.glass.filled{background:linear-gradient(180deg,#DFC79A 0%,#B38F52 100%);color:#fff;font-weight:600}
+.sub-tabs{display:flex;background:var(--champagne);padding:4px;border-radius:14px;margin-bottom:14px;border:1px solid var(--border)}
+.sub-tab{flex:1;text-align:center;padding:7px;font-size:12px;border-radius:10px;color:var(--taupe);cursor:pointer;font-weight:500}
+.sub-tab.active{background:#FFFDF9;color:var(--gold-dark);font-weight:600}
+.savings-table-wrap{overflow-x:auto;overflow-y:auto;max-height:410px;border:1px solid rgba(197,163,104,.45);border-radius:14px;background:#FFFDF9}
+.savings-table{border-collapse:collapse;width:100%;font-size:11px;text-align:center}
+.savings-table th,.savings-table td{border:1px solid var(--border);min-width:36px;height:28px;padding:2px}
+.savings-table th{background:var(--champagne);color:var(--gold-dark);position:sticky;top:0;z-index:2;font-weight:600}
+.savings-table td.amount-col{background:var(--ivory);font-weight:600;color:var(--espresso);position:sticky;left:0;z-index:1;min-width:50px}
+.savings-cell{cursor:pointer}.savings-cell.saved{background:linear-gradient(135deg,#C5A368 0%,#A68449 100%);color:#fff}.savings-cell.saved::after{content:"\2713";font-size:11px}
+nav.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,253,249,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(197,163,104,.4);display:flex;justify-content:space-around;padding:8px 6px calc(var(--safe-bottom) + 6px);z-index:50}
+.nav-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--taupe);font-size:10px;cursor:pointer;padding:2px 6px}
+.nav-btn.active{color:var(--gold-dark);font-weight:600}
+.nav-icon{font-size:18px;line-height:1}
+.muted{font-size:12px;color:var(--taupe)}
+.history-entry{font-size:12px;padding:7px 10px;background:var(--ivory);border-radius:10px;margin-top:6px;display:flex;justify-content:space-between;border:1px solid var(--border)}
 </style>
 </head>
 <body>
-
 <header>
-  <div>
-    <div class="subtitle">Quiet Luxury Edition</div>
-    <h1 class="serif gold-text">Planner 2027</h1>
-  </div>
-  <div class="date-picker-wrap">
-    <input type="date" id="activeDate" />
-  </div>
+  <div><div class="subtitle">Quiet Luxury Edition</div><h1 class="serif gold-text">Planner 2027</h1></div>
+  <div class="date-picker-wrap"><input type="date" id="activeDate" /></div>
 </header>
-
 <section id="screen-home" class="screen active">
   <div class="card card-champagne">
-    <div class="card-header">
-      <span class="card-title serif gold-text">Denný prehľad</span>
-      <span class="badge" id="homeDateLabel">Dnes</span>
-    </div>
+    <div class="card-header"><span class="card-title serif gold-text">Denný prehľad</span><span class="badge" id="homeDateLabel">Dnes</span></div>
     <div class="widget-grid">
-      <div class="widget-box">
-        <div class="widget-label">Priority &amp; Úlohy</div>
-        <div class="widget-val gold-text" id="widgetTasks">0 / 0</div>
-        <div class="widget-sub">splnené dnes</div>
-      </div>
-      <div class="widget-box">
-        <div class="widget-label">Pitný režim</div>
-        <div class="widget-val gold-text" id="widgetWater">0.00 L</div>
+      <div class="widget-box"><div class="widget-label">Priority &amp; Úlohy</div><div class="widget-val gold-text" id="widgetTasks">0 / 0</div><div class="widget-sub">splnené dnes</div></div>
+      <div class="widget-box"><div class="widget-label">Pitný režim</div><div class="widget-val gold-text" id="widgetWater">0.00 L</div><div class="widget-sub">cieľ 2.0 L (8 pohárov)</div></div>
+      <div class="widget-box"><div class="widget-label">Beauty &amp; Maska</div><div class="widget-val gold-text" id="widgetBeauty">0 / 7</div><div class="widget-sub" id="widgetMaskStatus">Maska: 2-3 dni</div></div>
+      <div class="widget-box"><div class="widget-label">Rezerva 2027</div><div class="widget-val gold-text" id="widgetSavings">0 &euro;</div><div class="widget-sub" id="widgetBudgetLeft">Zostatok týždeň: 0 &euro;</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title serif gold-text">Pitný režim (250 ml / pohár)</span><span class="badge" id="waterBadge">0 / 8</span></div>
+    <div class="water-glasses" id="waterGrid"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title serif gold-text">Hlavné priority dňa</span><button class="btn btn-sm btn-outline" onclick="switchTab('plan')">Plánovač</button></div>
+    <div id="homePriorityList"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title serif gold-text">Záloha dát v iPhone</span></div>
+    <p class="muted" style="margin-bottom:10px;">Všetky údaje sa ukladajú priamo v pamäti telefónu.</p>
+    <div class="row">
+      <button class="btn btn-outline btn-sm" onclick="exportBackup()">Stiahnuť zálohu</button>
+      <label class="btn btn-outline btn-sm" style="cursor:pointer;">Obnoviť zálohu<input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" /></label>
+    </div>
+  </div>
+</section>
+
+<section id="screen-plan" class="screen">
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchPlanSub('daily',this)">Denný</div>
+    <div class="sub-tab" onclick="switchPlanSub('weekly',this)">Týždenný</div>
+    <div class="sub-tab" onclick="switchPlanSub('monthly',this)">Mesačný</div>
+  </div>
+  <div id="plan-daily">
+    <div class="card"><div class="card-header"><span class="card-title serif gold-text">Top Priority</span></div><div class="row" style="margin-bottom:10px;"><input type="text" id="newPriorityInput" placeholder="Pridať prioritu..." /><button class="btn btn-gold" onclick="addTask('priorities','newPriorityInput')">+</button></div><div id="priorityList"></div></div>
+    <div class="card"><div class="card-header"><span class="card-title serif gold-text">Denné úlohy</span></div><div class="row" style="margin-bottom:10px;"><input type="text" id="newTaskInput" placeholder="Nová úloha..." /><button class="btn" onclick="addTask('tasks','newTaskInput')">+</button></div><div id="taskList"></div></div>
+    <div class="card"><div class="card-header"><span class="card-title serif gold-text">Poznámky</span></div><textarea id="dailyNotes" rows="4" placeholder="Poznámky..." oninput="saveNotes()"></textarea></div>
+  </div>
+  <div id="plan-weekly" style="display:none;"><div class="card"><div class="card-header"><span class="card-title serif gold-text">Týždenný plán</span></div><div class="row" style="margin-bottom:10px;"><input type="text" id="newWeeklyInput" placeholder="Napr. Pilates 3x..." /><button class="btn btn-gold" onclick="addCustomListItem('weeklyPlans','newWeeklyInput')">+</button></div><div id="weeklyList"></div></div></div>
+  <div id="plan-monthly" style="display:none;"><div class="card"><div class="card-header"><span class="card-title serif gold-text">Mesačný prehľad</span><span class="badge" id="monthNameBadge">Mesiac</span></div><div class="row" style="margin-bottom:10px;"><input type="text" id="newMonthlyInput" placeholder="Mesačný cieľ..." /><button class="btn btn-gold" onclick="addCustomListItem('monthlyPlans','newMonthlyInput')">+</button></div><div id="monthlyList"></div></div></div>
+</section>
+
+<section id="screen-beauty" class="screen">
+  <div class="card"><div class="card-header"><span class="card-title serif gold-text">Ranná rutina</span><span class="muted" style="font-size:11px;">&#9998; upraviť produkt</span></div><div id="morningRoutineList"></div></div>
+  <div class="card"><div class="card-header"><span class="card-title serif gold-text">Večerná rutina</span><span class="muted" style="font-size:11px;">&#9998; upraviť produkt</span></div><div id="eveningRoutineList"></div></div>
+  <div class="card card-champagne">
+    <div class="card-header"><span class="card-title serif gold-text">Nočná maska (2-3 dni)</span><span class="badge" id="maskCycleBadge">Pripravená</span></div>
+    <p class="muted" id="maskProductDisplay" style="margin-bottom:10px;cursor:pointer;" onclick="editMaskProduct()">Produkt: Vlastná nočná maska (upraviť)</p>
+    <div class="row" style="margin-bottom:10px;">
+      <div style="flex:1;"><label class="muted" style="display:block;margin-bottom:4px;">Čas pripomienky:</label><input type="time" id="maskTimeInput" onchange="saveMaskTime()" /></div>
+      <div style="flex:1;"><label class="muted" style="display:block;margin-bottom:4px;">Cyklus:</label><select id="maskIntervalSelect" onchange="saveMaskInterval()"><option value="2">Každé 2 dni</option><option value="3" selected>Každé 3 dni</option></select></div>
+    </div>
+    <div class="row" style="margin-bottom:10px;"><input type="text" id="maskNoteInput" placeholder="Poznámka..." /><button class="btn btn-gold" onclick="logMaskUsage()">Aplikovať</button></div>
+    <button class="btn btn-outline btn-sm" style="width:100%;margin-bottom:8px;" onclick="downloadMaskCalendarReminder()">Pridať pripomienku do iPhone Kalendára</button>
+    <div class="widget-label">História použitia masky</div><div id="maskHistoryList"></div>
+  </div>
+</section>
+
+<section id="screen-finance" class="screen">
+  <div class="card">
+    <div class="card-header"><span class="card-title serif gold-text">Týždenný rozpočet</span><span class="badge" id="budgetRemainingBadge">Zostatok: 0 &euro;</span></div>
+    <div class="row" style="margin-bottom:10px;">
+      <div style="flex:1;"><label class="muted" style="font-size:11px;">Môj týždenný limit (&euro;):</label><input type="number" id="weeklyBudgetLimit" oninput="saveBudgetLimit()" /></div>
+      <div style="flex:1;"><label class="muted" style="font-size:11px;">Minuté tento týždeň:</label><input type="text" id="weeklySpentTotal" readonly style="background:var(--champagne);font-weight:600;" /></div>
+    </div>
+    <div class="row" style="margin-bottom:10px;"><input type="text" id="expenseName" placeholder="Položka..." style="flex:2;" /><input type="number" id="expenseAmount" placeholder="&euro;" style="flex:1;" /><button class="btn" onclick="addExpense()">+</button></div>
+    <div id="expenseList"></div>
+  </div>
+  <div class="card card-champagne">
+    <div class="card-header"><span class="card-title serif gold-text">Mesačná kontrola úspor</span><span class="badge" id="totalSaved2027">Spolu 2027: 0 &euro;</span></div>
+    <div class="row">
+      <div style="flex:1;"><label class="muted" style="font-size:11px;">Mesačný cieľ úspor (&euro;):</label><input type="number" id="monthlySavingsGoal" oninput="saveSavingsGoal()" /></div>
+      <div style="flex:1;"><label class="muted" style="font-size:11px;">Ušetrené tento mesiac:</label><input type="text" id="currentMonthSavedDisplay" readonly style="background:#fff;font-weight:600;" /></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title serif gold-text">Tracker rezervy (5 &euro; – 200 &euro;)</span></div>
+    <p class="muted" style="margin-bottom:10px;">Ťuknite na políčko pod daným mesiacom (každý štvorček = 5 &euro;).</p>
+    <div class="savings-table-wrap"><table class="savings-table" id="savingsGridTable"></table></div>
+  </div>
+</section>
+
+<section id="screen-goals" class="screen">
+  <div class="card"><div class="card-header"><span class="card-title serif gold-text">Moje návyky (Dnes)</span></div><div class="row" style="margin-bottom:10px;"><input type="text" id="newHabitInput" placeholder="Napr. 30 min pohyb..." /><button class="btn btn-gold" onclick="addHabit()">+</button></div><div id="habitsList"></div></div>
+  <div class="card"><div class="card-header"><span class="card-title serif gold-text">Osobné ciele 2027</span></div><div class="row" style="margin-bottom:10px;"><input type="text" id="newGoalInput" placeholder="Môj cieľ..." /><button class="btn" onclick="addGoal()">+</button></div><div id="goalsList"></div></div>
+</section>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('home',this)"><span class="nav-icon">&#8962;</span><span>Domov</span></button>
+  <button class="nav-btn" onclick="switchTab('plan',this)"><span class="nav-icon">&#9707;</span><span>Plánovač</span></button>
+  <button class="nav-btn" onclick="switchTab('beauty',this)"><span class="nav-icon">&#10022;</span><span>Beauty</span></button>
+  <button class="nav-btn" onclick="switchTab('finance',this)"><span class="nav-icon">&#9672;</span><span>Financie</span></button>
+  <button class="nav-btn" onclick="switchTab('goals',this)"><span class="nav-icon">&#9678;</span><span>Ciele</span></button>
+</nav>
+<script>
+const SK='ql_planner_2027_final',MONTHS=['Jan','Feb','Mar','Apr','Máj','Jún','Júl','Aug','Sep','Okt','Nov','Dec'];
+const defData={
+morningSteps:[{id:'m1',step:'Toner',product:'Vlastný hydratačný toner'},{id:'m2',step:'Vitamín C',product:'Vlastné Vitamín C sérum'},{id:'m3',step:'SPF',product:'Vlastný SPF 50+ krém'}],
+eveningSteps:[{id:'e1',step:'Odlíčenie',product:'Vlastný odličovací balzam'},{id:'e2',step:'Toner',product:'Vlastný upokojujúci toner'},{id:'e3',step:'Sérum',product:'Vlastné regeneračné sérum'},{id:'e4',step:'Krém',product:'Vlastný nočný krém'}],
+mask:{product:'Vlastná nočná maska',time:'21:30',interval:3,history:[]},
+days:{},weeklyPlans:[],monthlyPlans:{},
+budget:{weeklyLimit:150,monthlySavingsGoal:200,expenses:[]},
+savingsGrid:{},
+habits:[{id:'h1',name:'Pohyb / Pilates 30 min'},{id:'h2',name:'Večerný digitálny detox'}],
+goals:[{id:'g1',text:'Vybudovať si finančnú rezervu 2027',done:false}]
+};
+let state=(function(){try{const r=localStorage.getItem(SK);return r?Object.assign(JSON.parse(JSON.stringify(defData)),JSON.parse(r)):JSON.parse(JSON.stringify(defData))}catch(e){return JSON.parse(JSON.stringify(defData))}})();
+let currentDate=new Date().toISOString().split('T')[0];
+function saveState(){localStorage.setItem(SK,JSON.stringify(state));updateHomeWidgets()}
+function getDayData(d){if(!state.days[d])state.days[d]={priorities:[],tasks:[],notes:'',water:0,beauty:{},habits:{}};return state.days[d]}
+const dateInp=document.getElementById('activeDate');dateInp.value=currentDate;
+dateInp.addEventListener('change',function(e){if(e.target.value){currentDate=e.target.value;renderAll()}});
+function switchTab(t,btn){
+document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+document.getElementById('screen-'+t).classList.add('active');
+document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});
+if(btn)btn.classList.add('active');else document.querySelectorAll('.nav-btn')[{home:0,plan:1,beauty:2,finance:3,goals:4}[t]].classList.add('active');
+renderAll();
+}
+function switchPlanSub(s,el){
+document.querySelectorAll('.sub-tab').forEach(function(t){t.classList.remove('active')});el.classList.add('active');
+['daily','weekly','monthly'].forEach(function(k){document.getElementById('plan-'+k).style.display=(k===s?'block':'none')});
+}
+function renderWater(){
+const day=getDayData(currentDate),g=document.getElementById('waterGrid');g.innerHTML='';
+for(let i=1;i<=8;i++){
+const d=document.createElement('div');d.className='glass'+(i<=day.water?' filled':'');
+d.innerHTML='<span>&#9670;</span><span>'+(i*250)+'</span>';
+d.onclick=(function(v){return function(){day.water=(day.water===v)?v-1:v;saveState();renderWater()}})(i);
+g.appendChild(d);
+}
+document.getElementById('waterBadge').textContent=day.water+' / 8';
+}
+function addTask(type,id){const i=document.getElementById(id),v=i.value.trim();if(!v)return;getDayData(currentDate)[type].push({id:Date.now().toString(),text:v,done:false});i.value='';saveState();renderTasks()}
+function toggleTask(type,id){const it=getDayData(currentDate)[type].find(function(x){return x.id===id});if(it)it.done=!it.done;saveState();renderTasks()}
+function deleteTask(type,id){const d=getDayData(currentDate);d[type]=d[type].filter(function(x){return x.id!==id});saveState();renderTasks()}
+function renderTasks(){
+const d=getDayData(currentDate);
+renderList('priorityList',d.priorities,'priorities',false);renderList('taskList',d.tasks,'tasks',false);renderList('homePriorityList',d.priorities,'priorities',true);
+document.getElementById('dailyNotes').value=d.notes||'';
+}
+function renderList(cid,items,type,comp){
+const el=document.getElementById(cid);
+if(!items||!items.length){el.innerHTML='<p class="muted">Zatiaľ žiadne položky.</p>';return}
+el.innerHTML=items.map(function(it){return '<div class="check-item"><div class="check-left" onclick="toggleTask(\''+type+'\',\''+it.id+'\')"><div class="checkbox '+(it.done?'checked':'')+'"></div><span class="item-text '+(it.done?'done':'')+'">'+esc(it.text)+'</span></div>'+(!comp?'<button class="icon-btn" onclick="deleteTask(\''+type+'\',\''+it.id+'\')">&#10005;</button>':'')+'</div>'}).join('');
+}
+function saveNotes(){getDayData(currentDate).notes=document.getElementById('dailyNotes').value;saveState()}
+function addCustomListItem(sc,id){
+const i=document.getElementById(id),v=i.value.trim();if(!v)return;
+if(sc==='weeklyPlans')state.weeklyPlans.push({id:Date.now().toString(),text:v,done:false});
+else{const ym=currentDate.slice(0,7);if(!state.monthlyPlans[ym])state.monthlyPlans[ym]=[];state.monthlyPlans[ym].push({id:Date.now().toString(),text:v,done:false})}
+i.value='';saveState();renderPlans();
+}
+function renderPlans(){
+document.getElementById('weeklyList').innerHTML=state.weeklyPlans.length?state.weeklyPlans.map(function(it){return '<div class="check-item"><div class="check-left" onclick="togglePlanItem(\'weekly\',\''+it.id+'\')"><div class="checkbox '+(it.done?'checked':'')+'"></div><span class="item-text '+(it.done?'done':'')+'">'+esc(it.text)+'</span></div><button class="icon-btn" onclick="deletePlanItem(\'weekly\',\''+it.id+'\')">&#10005;</button></div>'}).join(''):'<p class="muted">Pridajte si týždenný plán.</p>';
+const ym=currentDate.slice(0,7),mIdx=parseInt(currentDate.slice(5,7),10)-1;
+document.getElementById('monthNameBadge').textContent=MONTHS[mIdx]+' '+currentDate.slice(0,4);
+const ml=state.monthlyPlans[ym]||[];
+document.getElementById('monthlyList').innerHTML=ml.length?ml.map(function(it){return '<div class="check-item"><div class="check-left" onclick="togglePlanItem(\'monthly\',\''+it.id+'\')"><div class="checkbox '+(it.done?'checked':'')+'"></div><span class="item-text '+(it.done?'done':'')+'">'+esc(it.text)+'</span></div><button class="icon-btn" onclick="deletePlanItem(\'monthly\',\''+it.id+'\')">&#10005;</button></div>'}).join(''):'<p class="muted">Žiadne mesačné plány.</p>';
+}
+function togglePlanItem(sc,id){const l=sc==='weekly'?state.weeklyPlans:(state.monthlyPlans[currentDate.slice(0,7)]||[]);const it=l.find(function(x){return x.id===id});if(it)it.done=!it.done;saveState();renderPlans()}
+function deletePlanItem(sc,id){if(sc==='weekly')state.weeklyPlans=state.weeklyPlans.filter(function(x){return x.id!==id});else{const ym=currentDate.slice(0,7);state.monthlyPlans[ym]=(state.monthlyPlans[ym]||[]).filter(function(x){return x.id!==id})}saveState();renderPlans()}
+function renderBeauty(){
+const d=getDayData(currentDate);
+renderRoutine('morningRoutineList',state.morningSteps,'morning',d);renderRoutine('eveningRoutineList',state.eveningSteps,'evening',d);
+document.getElementById('maskProductDisplay').textContent='Produkt: '+state.mask.product+' (upraviť)';
+document.getElementById('maskTimeInput').value=state.mask.time||'21:30';
+document.getElementById('maskIntervalSelect').value=state.mask.interval||3;
+const b=document.getElementById('maskCycleBadge');
+if(!state.mask.history.length)b.textContent='Pripravená';
+else{const diff=Math.floor((new Date(currentDate)-new Date(state.mask.history[0].date))/86400000);if(diff<=0)b.textContent='Aplikovaná dnes';else if(diff>=state.mask.interval)b.textContent='Na rade! ('+diff+' d.)';else b.textContent='O '+(state.mask.interval-diff)+' d.'}
+document.getElementById('maskHistoryList').innerHTML=state.mask.history.length?state.mask.history.slice(0,8).map(function(h,idx){return '<div class="history-entry"><span><strong>'+h.date+'</strong> '+(h.note?'– '+esc(h.note):'')+'</span><button class="icon-btn" style="padding:0;" onclick="deleteMaskHistory('+idx+')">&#10005;</button></div>'}).join(''):'<p class="muted">Zatiaľ žiadny záznam.</p>';
+}
+function renderRoutine(cid,steps,p,d){document.getElementById(cid).innerHTML=steps.map(function(s){const c=!!d.beauty[s.id];return '<div class="check-item"><div class="check-left" onclick="toggleBeautyStep(\''+s.id+'\')"><div class="checkbox '+(c?'checked':'')+'"></div><div><span class="item-text '+(c?'done':'')+'" style="font-weight:500;">'+esc(s.step)+'</span><span class="product-sub">'+esc(s.product)+'</span></div></div><button class="icon-btn" onclick="editProduct(\''+p+'\',\''+s.id+'\')">&#9998;</button></div>'}).join('')}
+function toggleBeautyStep(id){const d=getDayData(currentDate);d.beauty[id]=!d.beauty[id];saveState();renderBeauty()}
+function editProduct(p,id){const it=(p==='morning'?state.morningSteps:state.eveningSteps).find(function(x){return x.id===id});if(!it)return;const np=prompt('Názov produktu pre '+it.step+':',it.product);if(np&&np.trim()){it.product=np.trim();saveState();renderBeauty()}}
+function editMaskProduct(){const np=prompt('Názov vašej nočnej masky:',state.mask.product);if(np&&np.trim()){state.mask.product=np.trim();saveState();renderBeauty()}}
+function saveMaskTime(){state.mask.time=document.getElementById('maskTimeInput').value;saveState()}
+function saveMaskInterval(){state.mask.interval=parseInt(document.getElementById('maskIntervalSelect').value,10);saveState();renderBeauty()}
+function logMaskUsage(){const n=document.getElementById('maskNoteInput').value.trim();state.mask.history.unshift({date:currentDate,note:n});document.getElementById('maskNoteInput').value='';saveState();renderBeauty()}
+function deleteMaskHistory(i){state.mask.history.splice(i,1);saveState();renderBeauty()}
+function downloadMaskCalendarReminder(){
+const ts=(state.mask.time||'21:30').replace(':','')+'00',dc=currentDate.replace(/-/g,''),iv=state.mask.interval||3;
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+dc+'T'+ts,'DTEND:'+dc+'T'+ts,'RRULE:FREQ=DAILY;INTERVAL='+iv,'SUMMARY:Nočná maska ('+state.mask.product+')','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:Čas na nočnú masku','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='nocna-maska.ics';a.click();
+}
+
+
