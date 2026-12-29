@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Quiet Luxury 2027" />
+  <meta name="theme-color" content="#F9F6F1" />
+  <title>Quiet Luxury Planner 2027</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23F9F6F1'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='none' stroke='%23C6A87C' stroke-width='2'/%3E%3Ctext x='90' y='98' font-family='Georgia, serif' font-size='44' fill='%233A332C' text-anchor='middle' letter-spacing='2'%3EQL%3C/text%3E%3Ctext x='90' y='126' font-family='sans-serif' font-size='13' fill='%238C7F70' text-anchor='middle' letter-spacing='4'%3E2027%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --ivory: #F9F6F1;
+      --champagne: #EFE8DD;
+      --champagne-dark: #E3D8C8;
+      --taupe: #8C7F70;
+      --taupe-light: #B8AC9E;
+      --espresso: #3A332C;
+      --gold: #C6A87C;
+      --gold-soft: rgba(198, 168, 124, 0.22);
+      --white-card: #FFFDF9;
+      --border: #E5DDD0;
+      --danger: #A65E58;
+      --success: #6D826B;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background-color: var(--ivory);
+      color: var(--espresso);
+      line-height: 1.45;
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: calc(var(--safe-bottom) + 88px);
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "New York", "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      padding: 0 20px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--taupe);
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: var(--espresso);
+    }
+
+    .date-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--champagne);
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .date-picker-wrap input[type="date"] {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--espresso);
+      font-weight: 500;
+      outline: none;
+    }
+
+    .screen {
+      display: none;
+      padding: 0 18px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--white-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(58, 51, 44, 0.03);
+    }
+
+    .card-champagne {
+      background: linear-gradient(145deg, var(--champagne) 0%, #F5EFE6 100%);
+      border: 1px solid var(--champagne-dark);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      color: var(--espresso);
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--espresso);
+      border: 1px solid rgba(198, 168, 124, 0.45);
+      font-weight: 500;
+    }
+
+    /* Medium Widget on Home */
+    .widget-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .widget-box {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+    }
+
+    .widget-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--taupe);
+      margin-bottom: 4px;
+    }
+
+    .widget-val {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: var(--espresso);
+    }
+
+    .widget-sub {
+      font-size: 11px;
+      color: var(--taupe);
+      margin-top: 2px;
+    }
+
+    /* Inputs & Buttons */
+    input[type="text"], input[type="number"], input[type="time"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--espresso);
+      color: var(--ivory);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .btn:active {
+      opacity: 0.8;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--espresso);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    /* Checklist items */
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .checkbox {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      background: var(--white-card);
+    }
+
+    .checkbox.checked {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .checkbox.checked::after {
+      content: "✓";
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .item-text.done {
+      text-decoration: line-through;
+      color: var(--taupe-light);
+    }
+
+    .product-sub {
+      font-size: 12px;
+      color: var(--taupe);
+      display: block;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--taupe);
+      font-size: 15px;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    /* Water Tracker */
+    .water-glasses {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .glass {
+      aspect-ratio: 1 / 1.25;
+      border-radius: 8px 8px 12px 12px;
+      border: 1.5px solid var(--gold);
+      background: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--taupe);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .glass.filled {
+      background: linear-gradient(180deg, #E6D8C3 0%, #C6A87C 100%);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      background: var(--champagne);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      flex: 1;
+      text-align: center;
+      padding: 7px;
+      font-size: 12px;
+      border-radius: 10px;
+      color: var(--taupe);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .sub-tab.active {
+      background: var(--white-card);
+      color: var(--espresso);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    /* Savings Grid 5€ to 200€ */
+    .savings-table-wrap {
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 410px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--white-card);
+    }
+
+    .savings-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .savings-table th, .savings-table td {
+      border: 1px solid var(--border);
+      min-width: 36px;
+      height: 28px;
+      padding: 2px;
+    }
+
+    .savings-table th {
+      background: var(--champagne);
+      color: var(--espresso);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      font-weight: 600;
+    }
+
+    .savings-table td.amount-col {
+      background: var(--ivory);
+      font-weight: 600;
+      color: var(--taupe);
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 48px;
+    }
+
+    .savings-cell {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .savings-cell.saved {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .savings-cell.saved::after {
+      content: "✓";
+      font-size: 11px;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
