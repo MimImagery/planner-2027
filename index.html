@@ -1,5 +1,204 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planner 2027">
+<title>Quiet Luxury Planner 2027</title>
+<style>
+:root{--ivory:#F7F2EA;--champagne:#ECE3D3;--taupe:#877A6B;--espresso:#332C25;--gold:#C29F61;--gold-dark:#94733B;--border:#E0D6C5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,sans-serif;background-color:var(--ivory);background-image:repeating-linear-gradient(45deg,rgba(194,159,97,0.09) 0px,rgba(194,159,97,0.09) 1px,transparent 1px,transparent 18px),repeating-linear-gradient(-45deg,rgba(194,159,97,0.09) 0px,rgba(194,159,97,0.09) 1px,transparent 1px,transparent 18px),radial-gradient(circle at 50% 0%,#FFFDF9 0%,#EFE6D8 100%);color:var(--espresso);padding:20px 14px 95px;max-width:500px;margin:0 auto;min-height:100vh}
+.serif{font-family:Georgia,serif;font-weight:500}
+.gold{background:linear-gradient(135deg,#8F6E35,#D6B679,#8F6E35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-dark)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(194,159,97,0.45);padding-bottom:12px;margin-bottom:14px}
+.sub{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gold-dark);font-weight:700}
+h1{font-size:24px}
+.date-pill{background:#FFFDF9;border:1px solid var(--gold);border-radius:16px;padding:5px 10px}
+.date-pill input{border:none;background:transparent;font-size:12px;font-weight:600;color:var(--espresso);outline:none}
+.page{display:none}.page.active{display:block}
+.card{background:rgba(255,253,249,0.94);border:1px solid rgba(194,159,97,0.4);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 16px rgba(51,44,37,0.05)}
+.card-lux{background:linear-gradient(145deg,#EFE6D7,#FAF6EF);border:1px solid var(--gold)}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge{font-size:11px;padding:3px 9px;border-radius:12px;background:rgba(194,159,97,0.2);color:var(--gold-dark);font-weight:600}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.wbox{background:#FFFDF9;border:1px solid var(--border);border-radius:13px;padding:10px}
+.wlbl{font-size:10px;text-transform:uppercase;color:var(--taupe);letter-spacing:1px}
+.wval{font-family:Georgia,serif;font-size:18px;font-weight:700;margin:2px 0}
+.wsub{font-size:11px;color:var(--taupe)}
+input,textarea,select{width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--border);background:#FFFDF9;font-size:13px;outline:none;color:var(--espresso)}
+.row{display:flex;gap:8px;align-items:center}
+.btn{background:var(--espresso);color:#fff;border:none;border-radius:11px;padding:9px 13px;font-size:12px;cursor:pointer;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,#C29F61,#9E7C42);font-weight:600}
+.btn-out{background:#FFFDF9;border:1px solid var(--gold);color:var(--gold-dark);font-weight:600}
+.btn-sm{padding:6px 10px;font-size:11px}
+.item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);gap:8px}
+.item:last-child{border-bottom:none}
+.ileft{display:flex;align-items:center;gap:9px;flex:1;cursor:pointer}
+.chk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px}
+.chk.on{background:var(--gold);color:#fff}
+.done{text-decoration:line-through;color:var(--taupe)}
+.small{font-size:11px;color:var(--taupe);display:block}
+.xbtn{background:none;border:none;color:var(--gold-dark);font-size:14px;padding:4px;cursor:pointer}
+.wgrid8{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.glass{aspect-ratio:1/1.3;border-radius:7px 7px 11px 11px;border:1.5px solid var(--gold);background:#FFFDF9;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--taupe);cursor:pointer}
+.glass.on{background:linear-gradient(180deg,#DEC596,#B08B4E);color:#fff;font-weight:700}
+.tabs{display:flex;background:var(--champagne);padding:4px;border-radius:12px;margin-bottom:12px;gap:2px}
+.tab{flex:1;text-align:center;padding:6px 8px;font-size:11px;border-radius:9px;color:var(--taupe);cursor:pointer}
+.tab.on{background:#FFFDF9;color:var(--gold-dark);font-weight:700}
+.twrap{overflow:auto;max-height:360px;border:1px solid var(--gold);border-radius:12px;background:#FFFDF9}
+table{border-collapse:collapse;width:100%;font-size:10px;text-align:center}
+th,td{border:1px solid var(--border);min-width:28px;height:26px}
+th{background:var(--champagne);color:var(--gold-dark);position:sticky;top:0;z-index:2}
+td.amt{background:var(--ivory);font-weight:700;position:sticky;left:0;z-index:1;min-width:75px;text-align:left;padding-left:6px}
+td.cell{cursor:pointer}td.cell.on{background:var(--gold);color:#fff}
+.mood-legend{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;margin:10px 0}
+.m-dot{padding:5px 10px;border-radius:14px;font-size:11px;border:1px solid var(--border);cursor:pointer;font-weight:600}
+.m-dot.sel{outline:2px solid var(--espresso)}
+.sleep-bar-wrap{background:var(--ivory);height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--border);flex:1}
+.sleep-bar{height:100%;background:linear-gradient(90deg,#C29F61,#8F6E35);border-radius:7px}
+.bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:500px;background:rgba(255,253,249,0.98);border-top:1px solid var(--gold);display:flex;justify-content:space-around;padding:8px 2px 18px;z-index:99}
+.nbtn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--taupe);font-size:10px;cursor:pointer}
+.nbtn.on{color:var(--gold-dark);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="sub">Quiet Luxury Edition</div><h1 class="serif gold">Planner 2027</h1></div>
+  <div class="date-pill"><input type="date" id="dateInp"></div>
+</header>
+
+<div id="p-home" class="page active">
+  <div class="card card-lux" id="monthCoverCard" style="text-align:center;">
+    <div class="sub" id="coverSeason">Zimná edícia &bull; 2027</div>
+    <h2 class="serif gold" id="coverMonthTitle" style="font-size:26px;margin:4px 0;">Január 2027</h2>
+    <p class="small" id="coverQuote">Malé denné kroky tvoria veľké zmeny.</p>
+  </div>
+  <div class="card">
+    <div class="chead"><span class="serif gold">Denný prehľad</span><span class="badge" id="lblToday">Dnes</span></div>
+    <div class="wgrid">
+      <div class="wbox"><div class="wlbl">Priority &amp; Úlohy</div><div class="wval gold" id="wTasks">0 / 0</div><div class="wsub">splnené dnes</div></div>
+      <div class="wbox"><div class="wlbl">Pitný režim</div><div class="wval gold" id="wWater">0.00 L</div><div class="wsub">cieľ 2.0 L</div></div>
+      <div class="wbox"><div class="wlbl">Beauty &amp; Maska</div><div class="wval gold" id="wBeauty">0 / 7</div><div class="wsub" id="wMask">Maska: 2-3 dni</div></div>
+      <div class="wbox"><div class="wlbl">Rezerva 2027</div><div class="wval gold" id="wSav">0 &euro;</div><div class="wsub" id="wBud">Zostatok týždeň: 0 &euro;</div></div>
+    </div>
+  </div>
+  <div class="card"><div class="chead"><span class="serif gold">Pitný režim (250 ml)</span><span class="badge" id="wBadge">0 / 8</span></div><div class="wgrid8" id="waterBox"></div></div>
+  <div class="card"><div class="chead"><span class="serif gold">Hlavné priority dňa</span><button class="btn btn-sm btn-out" id="btnGoPlan">Plánovač</button></div><div id="homePrio"></div></div>
+  <div class="card"><div class="chead"><span class="serif gold">Záloha dát</span></div><div class="row"><button class="btn btn-out btn-sm" id="btnExp">Stiahnuť zálohu</button><label class="btn btn-out btn-sm" style="cursor:pointer">Obnoviť<input type="file" id="inpImp" accept=".json" style="display:none"></label></div></div>
+</div>
+
+<div id="p-plan" class="page">
+  <div class="tabs"><div class="tab on" data-p="plan" data-sub="daily">Denný</div><div class="tab" data-p="plan" data-sub="weekly">Týždenný</div><div class="tab" data-p="plan" data-sub="monthly">Mesačný</div></div>
+  <div id="plan-daily">
+    <div class="card"><div class="chead"><span class="serif gold">Top Priority</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inPrio" placeholder="Pridať prioritu..."><button class="btn btn-gold" id="addPrio">+</button></div><div id="listPrio"></div></div>
+    <div class="card"><div class="chead"><span class="serif gold">Denné úlohy</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inTask" placeholder="Nová úloha..."><button class="btn" id="addTask">+</button></div><div id="listTask"></div></div>
+    <div class="card"><div class="chead"><span class="serif gold">Poznámky</span></div><textarea id="dayNotes" rows="3" placeholder="Poznámky..."></textarea></div>
+  </div>
+  <div id="plan-weekly" style="display:none"><div class="card"><div class="chead"><span class="serif gold">Týždenný plán</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inWeek" placeholder="Týždenný cieľ..."><button class="btn btn-gold" id="addWeek">+</button></div><div id="listWeek"></div></div></div>
+  <div id="plan-monthly" style="display:none"><div class="card"><div class="chead"><span class="serif gold">Mesačný prehľad</span><span class="badge" id="mBadge">Mesiac</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inMonth" placeholder="Mesačný cieľ..."><button class="btn btn-gold" id="addMonth">+</button></div><div id="listMonth"></div></div></div>
+</div>
+
+<div id="p-journal" class="page">
+  <div class="tabs">
+    <div class="tab on" data-p="journal" data-sub="mood">Mood</div>
+    <div class="tab" data-p="journal" data-sub="grat">Vďačnosť</div>
+    <div class="tab" data-p="journal" data-sub="sleep">Spánok</div>
+    <div class="tab" data-p="journal" data-sub="dump">Brain Dump</div>
+  </div>
+  <div id="journal-mood" class="card" style="text-align:center;">
+    <div class="chead"><span class="serif gold">Mood Tracker (Mandala)</span><span class="badge" id="moodMonthLbl">Mesiac</span></div>
+    <p class="small">Vyberte farbu nálady a ťuknite na deň v kruhu:</p>
+    <div class="mood-legend" id="moodLegend"></div>
+    <canvas id="moodCanvas" width="290" height="290" style="margin:6px auto;display:block;cursor:pointer;"></canvas>
+  </div>
+  <div id="journal-grat" class="card" style="display:none;">
+    <div class="chead"><span class="serif gold">Gratitude Log (Vďačnosť)</span><span class="badge" id="gratMonthLbl">31 dní</span></div>
+    <div class="row" style="margin-bottom:8px"><input type="text" id="inGrat" placeholder="Za čo som dnes vďačná..."><button class="btn btn-gold" id="btnAddGrat">Uložiť</button></div>
+    <div id="gratList"></div>
+  </div>
+  <div id="journal-sleep" class="card" style="display:none;">
+    <div class="chead"><span class="serif gold">Sleep Log (Spánok)</span><span class="badge" id="sleepAvgLbl">Priemer: 0h</span></div>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:1"><span class="small">Spánok od:</span><input type="time" id="sleepFrom" value="23:00"></div>
+      <div style="flex:1"><span class="small">Budíček o:</span><input type="time" id="sleepTo" value="07:00"></div>
+      <button class="btn btn-gold" id="btnAddSleep" style="margin-top:14px">Zapísať</button>
+    </div>
+    <div id="sleepList"></div>
+  </div>
+  <div id="journal-dump" class="card" style="display:none;">
+    <div class="chead"><span class="serif gold">Brain Dump (Pred spaním)</span></div>
+    <div class="bd-grid">
+      <div><span class="small">To Do (Urobiť)</span><textarea id="bdTodo" rows="4" placeholder="Čo treba vybaviť..."></textarea></div>
+      <div><span class="small">Ideas (Nápady)</span><textarea id="bdIdeas" rows="4" placeholder="Nové nápady..."></textarea></div>
+      <div><span class="small">Worries (Starosti)</span><textarea id="bdWorries" rows="4" placeholder="Pustiť z hlavy..."></textarea></div>
+      <div><span class="small">Reminders (Pripomienky)</span><textarea id="bdRem" rows="4" placeholder="Nezabudnúť..."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<div id="p-beauty" class="page">
+  <div class="card"><div class="chead"><span class="serif gold">Ranná rutina</span><span class="small">&#9998; produkt</span></div><div id="mornList"></div></div>
+  <div class="card"><div class="chead"><span class="serif gold">Večerná rutina</span><span class="small">&#9998; produkt</span></div><div id="evenList"></div></div>
+  <div class="card card-lux">
+    <div class="chead"><span class="serif gold">Nočná maska (2-3 dni)</span><span class="badge" id="maskBadge">Pripravená</span></div>
+    <p class="small" id="maskProdTxt" style="margin-bottom:8px;cursor:pointer">Produkt: Vlastná nočná maska (upraviť)</p>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:1"><span class="small">Čas pripomienky:</span><input type="time" id="maskTime"></div>
+      <div style="flex:1"><span class="small">Cyklus:</span><select id="maskInt"><option value="2">Každé 2 dni</option><option value="3" selected>Každé 3 dni</option></select></div>
+    </div>
+    <div class="row" style="margin-bottom:8px"><input type="text" id="maskNote" placeholder="Poznámka..."><button class="btn btn-gold" id="btnUseMask">Aplikovať</button></div>
+    <button class="btn btn-out btn-sm" style="width:100%;margin-bottom:8px" id="btnIcs">Pripomienka do iPhone Kalendára</button>
+    <div id="maskHist"></div>
+  </div>
+</div>
+
+<div id="p-finance" class="page">
+  <div class="card">
+    <div class="chead"><span class="serif gold">Týždenný rozpočet</span><span class="badge" id="budBadge">Zostatok: 0 &euro;</span></div>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:1"><span class="small">Týždenný limit (&euro;):</span><input type="number" id="wLimit"></div>
+      <div style="flex:1"><span class="small">Minuté týždeň:</span><input type="text" id="wSpent" readonly style="background:var(--champagne);font-weight:600"></div>
+    </div>
+    <div class="row" style="margin-bottom:8px"><input type="text" id="expName" placeholder="Výdavok..." style="flex:2"><input type="number" id="expAmt" placeholder="&euro;" style="flex:1"><button class="btn" id="btnAddExp">+</button></div>
+    <div id="expList"></div>
+  </div>
+  <div class="card card-lux">
+    <div class="chead"><span class="serif gold">Mesačná kontrola úspor</span><span class="badge" id="totSaved">Spolu 2027: 0 &euro;</span></div>
+    <div class="row">
+      <div style="flex:1"><span class="small">Mesačný cieľ (&euro;):</span><input type="number" id="mGoal"></div>
+      <div style="flex:1"><span class="small">Ušetrené mesiac:</span><input type="text" id="mSaved" readonly style="background:#fff;font-weight:600"></div>
+    </div>
+  </div>
+  <div class="card"><div class="chead"><span class="serif gold">Tracker rezervy (5 &euro; &ndash; 200 &euro;)</span></div><div class="twrap"><table id="savTable"></table></div></div>
+</div>
+
+<div id="p-goals" class="page">
+  <div class="card">
+    <div class="chead"><span class="serif gold">Mesačný Habit Tracker (1–31)</span></div>
+    <div class="row" style="margin-bottom:8px"><input type="text" id="inHab" placeholder="Nový návyk (pilates, voda...)"><button class="btn btn-gold" id="btnAddHab">+</button></div>
+    <div class="twrap"><table id="habGridTable"></table></div>
+  </div>
+  <div class="card">
+    <div class="chead"><span class="serif gold">Osobné ciele 2027</span></div>
+    <div class="row" style="margin-bottom:8px"><input type="text" id="inGoal" placeholder="Môj cieľ..."><button class="btn" id="btnAddGoal">+</button></div>
+    <div id="goalList"></div>
+  </div>
+</div>
+
+<nav>
+  <button class="nbtn on" data-go="home"><span>&#8962;</span><span>Domov</span></button>
+  <button class="nbtn" data-go="plan"><span>&#9707;</span><span>Plánovač</span></button>
+  <button class="nbtn" data-go="journal"><span>&#10047;</span><span>Denník</span></button>
+  <button class="nbtn" data-go="beauty"><span>&#10022;</span><span>Beauty</span></button>
+  <button class="nbtn" data-go="finance"><span>&#9672;</span><span>Financie</span></button>
+  <button class="nbtn" data-go="goals"><span>&#9678;</span><span>Ciele</span></button>
+</nav>
+<script>
 (function(){
-  var SK = 'ql2027_final_ok';
+  var SK = 'ql2027_onefile_v1';
   var MONTHS = new Array('Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December');
   var MSHORT = new Array('Jan','Feb','Mar','Apr','Máj','Jún','Júl','Aug','Sep','Okt','Nov','Dec');
   var SEASONS = new Array('Zimná edícia','Zimná edícia','Jarná edícia','Jarná edícia','Jarná edícia','Letná edícia','Letná edícia','Letná edícia','Jesenná edícia','Jesenná edícia','Jesenná edícia','Zimná edícia');
@@ -264,6 +463,7 @@
   $('wLimit').addEventListener('input', function(){ st.bud.lim = parseFloat($('wLimit').value)||0; save(); renderFinance(); });
   $('mGoal').addEventListener('input', function(){ st.bud.goal = parseFloat($('mGoal').value)||0; save(); renderFinance(); });
   $('btnAddExp').addEventListener('click', function(){ var n = $('expName').value.trim(), a = parseFloat($('expAmt').value); if(!n || isNaN(a) || a<=0) return; st.bud.exp.unshift({n:n,a:a}); $('expName').value=''; $('expAmt').value=''; save(); renderFinance(); });
+
   function renderGoals(){
     var ym = cur.slice(0,7), tbl = $('habGridTable'); tbl.innerHTML = '';
     var thead = document.createElement('thead'), htr = document.createElement('tr'), th0 = document.createElement('th'); th0.textContent = 'Návyk'; htr.appendChild(th0);
@@ -312,4 +512,6 @@
   function renderAll(){ renderWater(); renderTasks(); renderPlans(); renderJournal(); renderBeauty(); renderFinance(); renderGoals(); updHome(); }
   renderAll();
 })();
-
+</script>
+</body>
+</html>
