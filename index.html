@@ -1,143 +1,321 @@
-<!DOCTYPE html>
-<html lang="sk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Planner 2027">
-<title>Quiet Luxury Planner 2027</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <div><div class="sub">Quiet Luxury Edition</div><h1 class="serif gold">Planner 2027</h1></div>
-  <div class="date-pill"><input type="date" id="dateInp"></div>
-</header>
+(function(){
+  var SK = 'ql2027_bujo_v3';
+  var MONTHS = new Array('Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December');
+  var MSHORT = new Array('Jan','Feb','Mar','Apr','Máj','Jún','Júl','Aug','Sep','Okt','Nov','Dec');
+  var SEASONS = new Array('Zimná edícia','Zimná edícia','Jarná edícia','Jarná edícia','Jarná edícia','Letná edícia','Letná edícia','Letná edícia','Jesenná edícia','Jesenná edícia','Jesenná edícia','Zimná edícia');
+  var QUOTES = new Array('Malé denné kroky tvoria veľké zmeny.','Pokoj v mysli je najvyšší luxus.','Pestuj si návyky, ktoré ti slúžia.','Každý deň prináša nový začiatok.','Vďačnosť premieňa obyčajné dni na vzácne.','Spomaľ a vychutnaj si prítomnosť.','Tvoja energia je tvoja najcennejšia mena.','Konzistentnosť prináša výsledky.','Staraj sa o seba s láskou.','Jednoduchosť je kľúčom k elegancii.','Zameraj sa na to, čo má skutočnú hodnotu.','Ukonči rok s pokojom a vďačnosťou.');
+  var MOODS = new Array(
+    {id:'happy',lbl:'Šťastná',col:'#D4B475'},
+    {id:'calm',lbl:'Pokojná',col:'#A8B8A2'},
+    {id:'energ',lbl:'Energická',col:'#E2C2A4'},
+    {id:'tired',lbl:'Unavená',col:'#B8AFA6'},
+    {id:'stress',lbl:'V strese',col:'#C48B82'}
+  );
 
-<div id="p-home" class="page active">
-  <div class="card card-lux" id="monthCoverCard" style="text-align:center;">
-    <div class="sub" id="coverSeason">Zimná edícia &bull; 2027</div>
-    <h2 class="serif gold" id="coverMonthTitle" style="font-size:26px;margin:4px 0;">Január 2027</h2>
-    <p class="small" id="coverQuote">Malé denné kroky tvoria veľké zmeny.</p>
-  </div>
-  <div class="card">
-    <div class="chead"><span class="serif gold">Denný prehľad</span><span class="badge" id="lblToday">Dnes</span></div>
-    <div class="wgrid">
-      <div class="wbox"><div class="wlbl">Priority &amp; Úlohy</div><div class="wval gold" id="wTasks">0 / 0</div><div class="wsub">splnené dnes</div></div>
-      <div class="wbox"><div class="wlbl">Pitný režim</div><div class="wval gold" id="wWater">0.00 L</div><div class="wsub">cieľ 2.0 L</div></div>
-      <div class="wbox"><div class="wlbl">Beauty &amp; Maska</div><div class="wval gold" id="wBeauty">0 / 7</div><div class="wsub" id="wMask">Maska: 2-3 dni</div></div>
-      <div class="wbox"><div class="wlbl">Rezerva 2027</div><div class="wval gold" id="wSav">0 &euro;</div><div class="wsub" id="wBud">Zostatok týždeň: 0 &euro;</div></div>
-    </div>
-  </div>
-  <div class="card"><div class="chead"><span class="serif gold">Pitný režim (250 ml)</span><span class="badge" id="wBadge">0 / 8</span></div><div class="wgrid8" id="waterBox"></div></div>
-  <div class="card"><div class="chead"><span class="serif gold">Hlavné priority dňa</span><button class="btn btn-sm btn-out" id="btnGoPlan">Plánovač</button></div><div id="homePrio"></div></div>
-  <div class="card"><div class="chead"><span class="serif gold">Záloha dát</span></div><div class="row"><button class="btn btn-out btn-sm" id="btnExp">Stiahnuť zálohu</button><label class="btn btn-out btn-sm" style="cursor:pointer">Obnoviť<input type="file" id="inpImp" accept=".json" style="display:none"></label></div></div>
-</div>
-<div id="p-plan" class="page">
-  <div class="tabs"><div class="tab on" data-p="plan" data-sub="daily">Denný</div><div class="tab" data-p="plan" data-sub="weekly">Týždenný</div><div class="tab" data-p="plan" data-sub="monthly">Mesačný</div></div>
-  <div id="plan-daily">
-    <div class="card"><div class="chead"><span class="serif gold">Top Priority</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inPrio" placeholder="Pridať prioritu..."><button class="btn btn-gold" id="addPrio">+</button></div><div id="listPrio"></div></div>
-    <div class="card"><div class="chead"><span class="serif gold">Denné úlohy</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inTask" placeholder="Nová úloha..."><button class="btn" id="addTask">+</button></div><div id="listTask"></div></div>
-    <div class="card"><div class="chead"><span class="serif gold">Poznámky</span></div><textarea id="dayNotes" rows="3" placeholder="Poznámky..."></textarea></div>
-  </div>
-  <div id="plan-weekly" style="display:none"><div class="card"><div class="chead"><span class="serif gold">Týždenný plán</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inWeek" placeholder="Týždenný cieľ..."><button class="btn btn-gold" id="addWeek">+</button></div><div id="listWeek"></div></div></div>
-  <div id="plan-monthly" style="display:none"><div class="card"><div class="chead"><span class="serif gold">Mesačný prehľad</span><span class="badge" id="mBadge">Mesiac</span></div><div class="row" style="margin-bottom:8px"><input type="text" id="inMonth" placeholder="Mesačný cieľ..."><button class="btn btn-gold" id="addMonth">+</button></div><div id="listMonth"></div></div></div>
-</div>
+  var def = {
+    morn: new Array({id:'m1',s:'Toner',p:'Vlastný toner'},{id:'m2',s:'Vitamín C',p:'Vlastné Vitamín C'},{id:'m3',s:'SPF',p:'Vlastné SPF 50+'}),
+    even: new Array({id:'e1',s:'Odlíčenie',p:'Vlastné odlíčenie'},{id:'e2',s:'Toner',p:'Vlastný toner'},{id:'e3',s:'Sérum',p:'Vlastné sérum'},{id:'e4',s:'Krém',p:'Vlastný krém'}),
+    mask: {p:'Vlastná nočná maska',t:'21:30',iv:3,h:new Array()},
+    days: {}, wPlans: new Array(), mPlans: {},
+    bud: {lim:150,goal:200,exp:new Array()}, sav: {},
+    hab: new Array({id:'h1',n:'Pilates / Pohyb'},{id:'h2',n:'Čítanie 20 min'}),
+    habLog: {}, moods: {}, grats: {}, sleeps: {},
+    dump: {todo:'',ideas:'',worries:'',rem:''},
+    goals: new Array({id:'g1',t:'Finančná rezerva 2027',d:false})
+  };
 
-<div id="p-journal" class="page">
-  <div class="tabs">
-    <div class="tab on" data-p="journal" data-sub="mood">Mood</div>
-    <div class="tab" data-p="journal" data-sub="grat">Vďačnosť</div>
-    <div class="tab" data-p="journal" data-sub="sleep">Spánok</div>
-    <div class="tab" data-p="journal" data-sub="dump">Brain Dump</div>
-  </div>
-  <div id="journal-mood" class="card" style="text-align:center;">
-    <div class="chead"><span class="serif gold">Mood Tracker (Mandala)</span><span class="badge" id="moodMonthLbl">Mesiac</span></div>
-    <p class="small">Vyberte farbu nálady a ťuknite na deň v kruhu:</p>
-    <div class="mood-legend" id="moodLegend"></div>
-    <canvas id="moodCanvas" width="290" height="290" style="margin:6px auto;display:block;cursor:pointer;"></canvas>
-  </div>
-  <div id="journal-grat" class="card" style="display:none;">
-    <div class="chead"><span class="serif gold">Gratitude Log (Vďačnosť)</span><span class="badge" id="gratMonthLbl">31 dní</span></div>
-    <div class="row" style="margin-bottom:8px"><input type="text" id="inGrat" placeholder="Za čo som dnes vďačná..."><button class="btn btn-gold" id="btnAddGrat">Uložiť</button></div>
-    <div id="gratList"></div>
-  </div>
-  <div id="journal-sleep" class="card" style="display:none;">
-    <div class="chead"><span class="serif gold">Sleep Log (Spánok)</span><span class="badge" id="sleepAvgLbl">Priemer: 0h</span></div>
-    <div class="row" style="margin-bottom:8px">
-      <div style="flex:1"><span class="small">Spánok od:</span><input type="time" id="sleepFrom" value="23:00"></div>
-      <div style="flex:1"><span class="small">Budíček o:</span><input type="time" id="sleepTo" value="07:00"></div>
-      <button class="btn btn-gold" id="btnAddSleep" style="margin-top:14px">Zapísať</button>
-    </div>
-    <div id="sleepList"></div>
-  </div>
-  <div id="journal-dump" class="card" style="display:none;">
-    <div class="chead"><span class="serif gold">Brain Dump (Pred spaním)</span></div>
-    <div class="bd-grid">
-      <div><span class="small">To Do (Urobiť)</span><textarea id="bdTodo" rows="4" placeholder="Čo treba vybaviť..."></textarea></div>
-      <div><span class="small">Ideas (Nápady)</span><textarea id="bdIdeas" rows="4" placeholder="Nové nápady..."></textarea></div>
-      <div><span class="small">Worries (Starosti)</span><textarea id="bdWorries" rows="4" placeholder="Pustiť z hlavy..."></textarea></div>
-      <div><span class="small">Reminders (Pripomienky)</span><textarea id="bdRem" rows="4" placeholder="Nezabudnúť..."></textarea></div>
-    </div>
-  </div>
-</div>
-<div id="p-beauty" class="page">
-  <div class="card"><div class="chead"><span class="serif gold">Ranná rutina</span><span class="small">&#9998; produkt</span></div><div id="mornList"></div></div>
-  <div class="card"><div class="chead"><span class="serif gold">Večerná rutina</span><span class="small">&#9998; produkt</span></div><div id="evenList"></div></div>
-  <div class="card card-lux">
-    <div class="chead"><span class="serif gold">Nočná maska (2-3 dni)</span><span class="badge" id="maskBadge">Pripravená</span></div>
-    <p class="small" id="maskProdTxt" style="margin-bottom:8px;cursor:pointer">Produkt: Vlastná nočná maska (upraviť)</p>
-    <div class="row" style="margin-bottom:8px">
-      <div style="flex:1"><span class="small">Čas pripomienky:</span><input type="time" id="maskTime"></div>
-      <div style="flex:1"><span class="small">Cyklus:</span><select id="maskInt"><option value="2">Každé 2 dni</option><option value="3" selected>Každé 3 dni</option></select></div>
-    </div>
-    <div class="row" style="margin-bottom:8px"><input type="text" id="maskNote" placeholder="Poznámka..."><button class="btn btn-gold" id="btnUseMask">Aplikovať</button></div>
-    <button class="btn btn-out btn-sm" style="width:100%;margin-bottom:8px" id="btnIcs">Pripomienka do iPhone Kalendára</button>
-    <div id="maskHist"></div>
-  </div>
-</div>
+  var st;
+  try {
+    var raw = localStorage.getItem(SK);
+    st = raw ? Object.assign(JSON.parse(JSON.stringify(def)), JSON.parse(raw)) : JSON.parse(JSON.stringify(def));
+  } catch(e) { st = JSON.parse(JSON.stringify(def)); }
 
-<div id="p-finance" class="page">
-  <div class="card">
-    <div class="chead"><span class="serif gold">Týždenný rozpočet</span><span class="badge" id="budBadge">Zostatok: 0 &euro;</span></div>
-    <div class="row" style="margin-bottom:8px">
-      <div style="flex:1"><span class="small">Týždenný limit (&euro;):</span><input type="number" id="wLimit"></div>
-      <div style="flex:1"><span class="small">Minuté týždeň:</span><input type="text" id="wSpent" readonly style="background:var(--champagne);font-weight:600"></div>
-    </div>
-    <div class="row" style="margin-bottom:8px"><input type="text" id="expName" placeholder="Výdavok..." style="flex:2"><input type="number" id="expAmt" placeholder="&euro;" style="flex:1"><button class="btn" id="btnAddExp">+</button></div>
-    <div id="expList"></div>
-  </div>
-  <div class="card card-lux">
-    <div class="chead"><span class="serif gold">Mesačná kontrola úspor</span><span class="badge" id="totSaved">Spolu 2027: 0 &euro;</span></div>
-    <div class="row">
-      <div style="flex:1"><span class="small">Mesačný cieľ (&euro;):</span><input type="number" id="mGoal"></div>
-      <div style="flex:1"><span class="small">Ušetrené mesiac:</span><input type="text" id="mSaved" readonly style="background:#fff;font-weight:600"></div>
-    </div>
-  </div>
-  <div class="card"><div class="chead"><span class="serif gold">Tracker rezervy (5 &euro; &ndash; 200 &euro;)</span></div><div class="twrap"><table id="savTable"></table></div></div>
-</div>
-<div id="p-goals" class="page">
-  <div class="card">
-    <div class="chead"><span class="serif gold">Mesačný Habit Tracker (1–31)</span></div>
-    <div class="row" style="margin-bottom:8px"><input type="text" id="inHab" placeholder="Nový návyk (pilates, voda...)"><button class="btn btn-gold" id="btnAddHab">+</button></div>
-    <div class="twrap"><table id="habGridTable"></table></div>
-  </div>
-  <div class="card">
-    <div class="chead"><span class="serif gold">Osobné ciele 2027</span></div>
-    <div class="row" style="margin-bottom:8px"><input type="text" id="inGoal" placeholder="Môj cieľ..."><button class="btn" id="btnAddGoal">+</button></div>
-    <div id="goalList"></div>
-  </div>
-</div>
+  function localDateStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+  }
+  var cur = localDateStr();
+  var selMood = 'happy';
 
-<nav>
-  <button class="nbtn on" data-go="home"><span>&#8962;</span><span>Domov</span></button>
-  <button class="nbtn" data-go="plan"><span>&#9707;</span><span>Plánovač</span></button>
-  <button class="nbtn" data-go="journal"><span>&#10047;</span><span>Denník</span></button>
-  <button class="nbtn" data-go="beauty"><span>&#10022;</span><span>Beauty</span></button>
-  <button class="nbtn" data-go="finance"><span>&#9672;</span><span>Financie</span></button>
-  <button class="nbtn" data-go="goals"><span>&#9678;</span><span>Ciele</span></button>
-</nav>
+  function $(id){ return document.getElementById(id); }
+  function save(){ localStorage.setItem(SK, JSON.stringify(st)); updHome(); }
+  function getDay(d){
+    if(!st.days[d]) st.days[d] = {priorities:new Array(),tasks:new Array(),notes:'',water:0,beauty:{}};
+    return st.days[d];
+  }
 
-<script src="app.js"></script>
-</body>
-</html>
+  $('dateInp').value = cur;
+  $('dateInp').addEventListener('change', function(e){ if(e.target.value){ cur = e.target.value; renderAll(); } });
+
+  function goPage(name){
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+    $('p-' + name).classList.add('active');
+    document.querySelectorAll('.nbtn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go') === name); });
+    renderAll();
+  }
+  document.querySelectorAll('.nbtn').forEach(function(b){ b.addEventListener('click', function(){ goPage(b.getAttribute('data-go')); }); });
+  $('btnGoPlan').addEventListener('click', function(){ goPage('plan'); });
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      var p = t.getAttribute('data-p'), s = t.getAttribute('data-sub');
+      document.querySelectorAll('.tab').forEach(function(x){ if(x.getAttribute('data-p') === p) x.classList.remove('on'); });
+      t.classList.add('on');
+      new Array('daily','weekly','monthly','mood','grat','sleep','dump').forEach(function(box){
+        var el = $(p + '-' + box);
+        if(el) el.style.display = (box === s ? 'block' : 'none');
+      });
+      if(p === 'journal' && s === 'mood') drawMandala();
+    });
+  });
+  function makeRow(text, done, onToggle, onDel, onEdit){
+    var row = document.createElement('div'); row.className = 'item';
+    var left = document.createElement('div'); left.className = 'ileft';
+    var chk = document.createElement('div'); chk.className = 'chk' + (done ? ' on' : '');
+    if(done) chk.textContent = '✓';
+    var lbl = document.createElement('span'); lbl.textContent = text;
+    if(done) lbl.className = 'done';
+    left.appendChild(chk); left.appendChild(lbl);
+    left.addEventListener('click', onToggle);
+    row.appendChild(left);
+    if(onEdit){ var eb = document.createElement('button'); eb.className = 'xbtn'; eb.textContent = '✎'; eb.addEventListener('click', onEdit); row.appendChild(eb); }
+    if(onDel){ var xb = document.createElement('button'); xb.className = 'xbtn'; xb.textContent = '✕'; xb.addEventListener('click', onDel); row.appendChild(xb); }
+    return row;
+  }
+
+  function renderWater(){
+    var d = getDay(cur), box = $('waterBox'); box.innerHTML = '';
+    for(var i=1; i<=8; i++){
+      (function(idx){
+        var g = document.createElement('div'); g.className = 'glass' + (idx <= d.water ? ' on' : ''); g.textContent = (idx * 250);
+        g.addEventListener('click', function(){ d.water = (d.water === idx ? idx - 1 : idx); save(); renderWater(); });
+        box.appendChild(g);
+      })(i);
+    }
+    $('wBadge').textContent = d.water + ' / 8';
+  }
+
+  function renderTasks(){
+    var d = getDay(cur);
+    function fill(cid, arr, allowDel){
+      var el = $(cid); el.innerHTML = '';
+      if(!arr.length){ el.textContent = 'Zatiaľ prázdne.'; el.className = 'small'; return; }
+      el.className = '';
+      arr.forEach(function(it){
+        el.appendChild(makeRow(it.t, it.d, function(){ it.d = !it.d; save(); renderTasks(); }, allowDel ? function(){
+          arr.splice(arr.indexOf(it), 1); save(); renderTasks();
+        } : null));
+      });
+    }
+    fill('listPrio', d.priorities, true); fill('listTask', d.tasks, true); fill('homePrio', d.priorities, false);
+    $('dayNotes').value = d.notes || '';
+  }
+  $('addPrio').addEventListener('click', function(){ var v = $('inPrio').value.trim(); if(!v) return; getDay(cur).priorities.push({t:v,d:false}); $('inPrio').value=''; save(); renderTasks(); });
+  $('addTask').addEventListener('click', function(){ var v = $('inTask').value.trim(); if(!v) return; getDay(cur).tasks.push({t:v,d:false}); $('inTask').value=''; save(); renderTasks(); });
+  $('dayNotes').addEventListener('input', function(){ getDay(cur).notes = $('dayNotes').value; save(); });
+
+  function renderPlans(){
+    var wEl = $('listWeek'); wEl.innerHTML = '';
+    st.wPlans.forEach(function(it){ wEl.appendChild(makeRow(it.t, it.d, function(){ it.d = !it.d; save(); renderPlans(); }, function(){ st.wPlans.splice(st.wPlans.indexOf(it), 1); save(); renderPlans(); })); });
+    var ym = cur.slice(0,7), mi = parseInt(cur.slice(5,7),10) - 1;
+    $('mBadge').textContent = MSHORT.at(mi) + ' ' + cur.slice(0,4);
+    var mArr = st.mPlans[ym] || new Array(), mEl = $('listMonth'); mEl.innerHTML = '';
+    mArr.forEach(function(it){ mEl.appendChild(makeRow(it.t, it.d, function(){ it.d = !it.d; save(); renderPlans(); }, function(){ mArr.splice(mArr.indexOf(it), 1); save(); renderPlans(); })); });
+  }
+  $('addWeek').addEventListener('click', function(){ var v = $('inWeek').value.trim(); if(!v) return; st.wPlans.push({t:v,d:false}); $('inWeek').value=''; save(); renderPlans(); });
+  $('addMonth').addEventListener('click', function(){ var v = $('inMonth').value.trim(); if(!v) return; var ym = cur.slice(0,7); if(!st.mPlans[ym]) st.mPlans[ym] = new Array(); st.mPlans[ym].push({t:v,d:false}); $('inMonth').value=''; save(); renderPlans(); });
+
+  function drawMandala(){
+    var ym = cur.slice(0,7), mi = parseInt(cur.slice(5,7),10) - 1;
+    $('moodMonthLbl').textContent = MONTHS.at(mi);
+    var leg = $('moodLegend'); leg.innerHTML = '';
+    MOODS.forEach(function(m){
+      var b = document.createElement('span'); b.className = 'm-dot' + (selMood === m.id ? ' sel' : '');
+      b.style.background = m.col; b.textContent = m.lbl;
+      b.addEventListener('click', function(){ selMood = m.id; drawMandala(); });
+      leg.appendChild(b);
+    });
+    var cvs = $('moodCanvas'), ctx = cvs.getContext('2d'), cx = 145, cy = 145;
+    ctx.clearRect(0,0,290,290);
+    for(var d=1; d<=31; d++){
+      var a1 = ((d-1)/31)*Math.PI*2 - Math.PI/2, a2 = (d/31)*Math.PI*2 - Math.PI/2;
+      var mId = st.moods[ym + '-' + d], mObj = MOODS.find(function(x){ return x.id === mId; });
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a1)*42, cy + Math.sin(a1)*42);
+      ctx.arc(cx, cy, 132, a1, a2); ctx.arc(cx, cy, 42, a2, a1, true); ctx.closePath();
+      ctx.fillStyle = mObj ? mObj.col : '#FFFDF9'; ctx.fill();
+      ctx.strokeStyle = '#C29F61'; ctx.lineWidth = 1; ctx.stroke();
+      var am = (a1+a2)/2; ctx.fillStyle = '#332C25'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(d, cx + Math.cos(am)*115, cy + Math.sin(am)*115);
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, 38, 0, Math.PI*2); ctx.fillStyle = '#EFE6D7'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#94733B'; ctx.font = 'bold 12px Georgia'; ctx.fillText(MSHORT.at(mi), cx, cy);
+  }
+  $('moodCanvas').addEventListener('click', function(e){
+    var rect = $('moodCanvas').getBoundingClientRect();
+    var x = (e.clientX - rect.left) - 145, y = (e.clientY - rect.top) - 145;
+    var dist = Math.sqrt(x*x + y*y);
+    if(dist < 42 || dist > 135) return;
+    var ang = Math.atan2(y, x) + Math.PI/2; if(ang < 0) ang += Math.PI*2;
+    var dayNum = Math.floor((ang / (Math.PI*2)) * 31) + 1;
+    var key = cur.slice(0,7) + '-' + dayNum;
+    st.moods[key] = (st.moods[key] === selMood) ? null : selMood;
+    save(); drawMandala();
+  });
+  function renderJournal(){
+    drawMandala();
+    var ym = cur.slice(0,7), gEl = $('gratList'); gEl.innerHTML = '';
+    var hasGrat = false;
+    for(var d=1; d<=31; d++){
+      var ds = ym + '-' + ('0'+d).slice(-2);
+      if(st.grats[ds]){
+        hasGrat = true;
+        var r = document.createElement('div'); r.className = 'item';
+        r.textContent = d + '. ' + st.grats[ds];
+        gEl.appendChild(r);
+      }
+    }
+    if(!hasGrat){ gEl.textContent = 'Zatiaľ žiadny zápis vďačnosti.'; gEl.className = 'small'; }
+    else { gEl.className = ''; }
+
+    var sEl = $('sleepList'); sEl.innerHTML = ''; var totH = 0, cnt = 0;
+    for(var d2=1; d2<=31; d2++){
+      var ds2 = ym + '-' + ('0'+d2).slice(-2), sl = st.sleeps[ds2];
+      if(sl){
+        totH += sl.hrs; cnt++;
+        var r2 = document.createElement('div'); r2.className = 'item';
+        var leftTxt = document.createElement('span'); leftTxt.textContent = d2 + '. ' + sl.hrs.toFixed(1) + 'h (' + sl.f + '-' + sl.t + ')';
+        var wrap = document.createElement('div'); wrap.className = 'sleep-bar-wrap'; wrap.style.marginLeft = '10px';
+        var bar = document.createElement('div'); bar.className = 'sleep-bar'; bar.style.width = Math.min(100, Math.round((sl.hrs / 10) * 100)) + '%';
+        wrap.appendChild(bar); r2.appendChild(leftTxt); r2.appendChild(wrap);
+        sEl.appendChild(r2);
+      }
+    }
+    $('sleepAvgLbl').textContent = 'Priemer: ' + (cnt ? (totH/cnt).toFixed(1) : '0') + 'h';
+    $('bdTodo').value = st.dump.todo || ''; $('bdIdeas').value = st.dump.ideas || '';
+    $('bdWorries').value = st.dump.worries || ''; $('bdRem').value = st.dump.rem || '';
+  }
+  $('btnAddGrat').addEventListener('click', function(){ var v = $('inGrat').value.trim(); if(!v) return; st.grats[cur] = v; $('inGrat').value=''; save(); renderJournal(); });
+  $('btnAddSleep').addEventListener('click', function(){
+    var f = $('sleepFrom').value, t = $('sleepTo').value; if(!f || !t) return;
+    var p1 = f.split(':'), p2 = t.split(':');
+    var m1 = parseInt(p1.at(0),10)*60 + parseInt(p1.at(1),10), m2 = parseInt(p2.at(0),10)*60 + parseInt(p2.at(1),10);
+    var diff = m2 - m1; if(diff <= 0) diff += 1440;
+    st.sleeps[cur] = {f:f, t:t, hrs: diff/60}; save(); renderJournal();
+  });
+  new Array('bdTodo','bdIdeas','bdWorries','bdRem').forEach(function(id, idx){
+    var keys = new Array('todo','ideas','worries','rem');
+    $(id).addEventListener('input', function(){ st.dump[keys.at(idx)] = $(id).value; save(); });
+  });
+
+  function renderBeauty(){
+    var d = getDay(cur);
+    function draw(cid, arr){
+      var el = $(cid); el.innerHTML = '';
+      arr.forEach(function(s){
+        el.appendChild(makeRow(s.s + ' (' + s.p + ')', !!d.beauty[s.id], function(){ d.beauty[s.id] = !d.beauty[s.id]; save(); renderBeauty(); }, null, function(){
+          var np = prompt('Produkt pre ' + s.s + ':', s.p); if(np && np.trim()){ s.p = np.trim(); save(); renderBeauty(); }
+        }));
+      });
+    }
+    draw('mornList', st.morn); draw('evenList', st.even);
+    $('maskProdTxt').textContent = 'Produkt: ' + st.mask.p + ' (upraviť)';
+    $('maskTime').value = st.mask.t; $('maskInt').value = st.mask.iv;
+    var b = $('maskBadge');
+    if(!st.mask.h.length) b.textContent = 'Pripravená';
+    else {
+      var diff = Math.floor((new Date(cur) - new Date(st.mask.h.at(0).d)) / 86400000);
+      b.textContent = diff <= 0 ? 'Aplikovaná dnes' : (diff >= st.mask.iv ? 'Na rade!' : 'O ' + (st.mask.iv - diff) + ' d.');
+    }
+    var hEl = $('maskHist'); hEl.innerHTML = '';
+    st.mask.h.slice(0,5).forEach(function(x){ var r = document.createElement('div'); r.className = 'item'; r.textContent = x.d + (x.n ? ' - ' + x.n : ''); hEl.appendChild(r); });
+  }
+  $('maskProdTxt').addEventListener('click', function(){ var np = prompt('Názov masky:', st.mask.p); if(np && np.trim()){ st.mask.p = np.trim(); save(); renderBeauty(); } });
+  $('maskTime').addEventListener('change', function(){ st.mask.t = $('maskTime').value; save(); });
+  $('maskInt').addEventListener('change', function(){ st.mask.iv = parseInt($('maskInt').value,10); save(); renderBeauty(); });
+  $('btnUseMask').addEventListener('click', function(){ st.mask.h.unshift({d:cur,n:$('maskNote').value.trim()}); $('maskNote').value=''; save(); renderBeauty(); });
+  $('btnIcs').addEventListener('click', function(){
+    var ts = st.mask.t.replace(':','') + '00', dc = cur.replace(/-/g,'');
+    var txt = new Array('BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+dc+'T'+ts,'DTEND:'+dc+'T'+ts,'RRULE:FREQ=DAILY;INTERVAL='+st.mask.iv,'SUMMARY:Nočná maska ('+st.mask.p+')','END:VEVENT','END:VCALENDAR').join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(new Array(txt),{type:'text/calendar'})); a.download = 'maska.ics'; a.click();
+  });
+  function renderFinance(){
+    $('wLimit').value = st.bud.lim || ''; $('mGoal').value = st.bud.goal || '';
+    var sp = st.bud.exp.reduce(function(s,e){ return s + e.a; }, 0);
+    $('wSpent').value = sp.toFixed(2) + ' €'; $('budBadge').textContent = 'Zostatok: ' + ((st.bud.lim || 0) - sp).toFixed(2) + ' €';
+    var eEl = $('expList'); eEl.innerHTML = '';
+    st.bud.exp.forEach(function(e){ eEl.appendChild(makeRow(e.n + ' (-' + e.a.toFixed(2) + ' €)', false, function(){}, function(){ st.bud.exp.splice(st.bud.exp.indexOf(e), 1); save(); renderFinance(); })); });
+    var tbl = $('savTable'); tbl.innerHTML = '';
+    var thead = document.createElement('thead'), htr = document.createElement('tr'), th0 = document.createElement('th'); th0.textContent = 'Suma'; htr.appendChild(th0);
+    MSHORT.forEach(function(m){ var th = document.createElement('th'); th.textContent = m; htr.appendChild(th); });
+    thead.appendChild(htr); tbl.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    for(var a=5; a<=200; a+=5){
+      var tr = document.createElement('tr'), td0 = document.createElement('td'); td0.className = 'amt'; td0.textContent = a + ' €'; tr.appendChild(td0);
+      for(var m=0; m<12; m++){
+        (function(key){
+          var td = document.createElement('td'); td.className = 'cell' + (st.sav[key] ? ' on' : '');
+          if(st.sav[key]) td.textContent = '✓';
+          td.addEventListener('click', function(){ st.sav[key] = !st.sav[key]; if(!st.sav[key]) delete st.sav[key]; save(); renderFinance(); });
+          tr.appendChild(td);
+        })(m + '-' + a);
+      }
+      tbody.appendChild(tr);
+    }
+    tbl.appendChild(tbody);
+    $('totSaved').textContent = 'Spolu 2027: ' + (Object.keys(st.sav).length * 5) + ' €';
+    var mi = parseInt(cur.slice(5,7),10) - 1, mc = 0;
+    for(var x=5; x<=200; x+=5) if(st.sav[mi + '-' + x]) mc++;
+    $('mSaved').value = (mc * 5) + ' € / ' + (st.bud.goal || 0) + ' €';
+  }
+  $('wLimit').addEventListener('input', function(){ st.bud.lim = parseFloat($('wLimit').value)||0; save(); renderFinance(); });
+  $('mGoal').addEventListener('input', function(){ st.bud.goal = parseFloat($('mGoal').value)||0; save(); renderFinance(); });
+  $('btnAddExp').addEventListener('click', function(){ var n = $('expName').value.trim(), a = parseFloat($('expAmt').value); if(!n || isNaN(a) || a<=0) return; st.bud.exp.unshift({n:n,a:a}); $('expName').value=''; $('expAmt').value=''; save(); renderFinance(); });
+
+  function renderGoals(){
+    var ym = cur.slice(0,7), tbl = $('habGridTable'); tbl.innerHTML = '';
+    var thead = document.createElement('thead'), htr = document.createElement('tr'), th0 = document.createElement('th'); th0.textContent = 'Návyk'; htr.appendChild(th0);
+    for(var d=1; d<=31; d++){ var th = document.createElement('th'); th.textContent = d; htr.appendChild(th); }
+    thead.appendChild(htr); tbl.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    st.hab.forEach(function(h){
+      var tr = document.createElement('tr'), td0 = document.createElement('td'); td0.className = 'amt'; td0.textContent = h.n; tr.appendChild(td0);
+      for(var d=1; d<=31; d++){
+        (function(k){
+          var td = document.createElement('td'); td.className = 'cell' + (st.habLog[k] ? ' on' : '');
+          if(st.habLog[k]) td.textContent = '✓';
+          td.addEventListener('click', function(){ st.habLog[k] = !st.habLog[k]; if(!st.habLog[k]) delete st.habLog[k]; save(); renderGoals(); });
+          tr.appendChild(td);
+        })(ym + '-' + h.id + '-' + d);
+      }
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+
+    var gEl = $('goalList'); gEl.innerHTML = '';
+    st.goals.forEach(function(g){ gEl.appendChild(makeRow(g.t, g.d, function(){ g.d = !g.d; save(); renderGoals(); }, function(){ st.goals.splice(st.goals.indexOf(g), 1); save(); renderGoals(); })); });
+  }
+  $('btnAddHab').addEventListener('click', function(){ var v = $('inHab').value.trim(); if(!v) return; st.hab.push({id:''+Date.now(),n:v}); $('inHab').value=''; save(); renderGoals(); });
+  $('btnAddGoal').addEventListener('click', function(){ var v = $('inGoal').value.trim(); if(!v) return; st.goals.push({t:v,d:false}); $('inGoal').value=''; save(); renderGoals(); });
+
+  function updHome(){
+    var d = getDay(cur), mi = parseInt(cur.slice(5,7),10) - 1;
+    $('lblToday').textContent = cur;
+    $('coverMonthTitle').textContent = MONTHS.at(mi) + ' ' + cur.slice(0,4);
+    $('coverSeason').textContent = SEASONS.at(mi) + ' • Quiet Luxury';
+    $('coverQuote').textContent = QUOTES.at(mi);
+    var all = d.priorities.concat(d.tasks);
+    $('wTasks').textContent = all.filter(function(x){ return x.d; }).length + ' / ' + all.length;
+    $('wWater').textContent = (d.water * 0.25).toFixed(2) + ' L';
+    $('wBeauty').textContent = Object.values(d.beauty).filter(Boolean).length + ' / ' + (st.morn.length + st.even.length);
+    $('wMask').textContent = $('maskBadge').textContent;
+    $('wSav').textContent = (Object.keys(st.sav).length * 5) + ' €';
+    var sp = st.bud.exp.reduce(function(s,e){ return s + e.a; }, 0);
+    $('wBud').textContent = 'Zostatok týždeň: ' + ((st.bud.lim||0) - sp).toFixed(0) + ' €';
+  }
+
+  $('btnExp').addEventListener('click', function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(new Array(JSON.stringify(st)),{type:'application/json'})); a.download = 'planner2027.json'; a.click(); });
+  $('inpImp').addEventListener('change', function(ev){ var f = ev.target.files.item(0); if(!f) return; var r = new FileReader(); r.onload = function(e){ try{ st = Object.assign(JSON.parse(JSON.stringify(def)), JSON.parse(e.target.result)); save(); renderAll(); alert('Obnovené.'); }catch(x){ alert('Chyba.'); } }; r.readAsText(f); });
+
+  function renderAll(){ renderWater(); renderTasks(); renderPlans(); renderJournal(); renderBeauty(); renderFinance(); renderGoals(); updHome(); }
+  renderAll();
+})();
